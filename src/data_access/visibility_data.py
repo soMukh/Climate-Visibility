@@ -21,8 +21,8 @@ class VisibilityData:
         """
         try:
 
-            self.database_name = database_name
-            self.mongo_url = os.getenv("MONGO_DB_URL")
+            self.database_name = MONGO_DATABASE_NAME
+            self.mongo_url = os.getenv("MONGODB_URL")
             
         except Exception as e:
             raise VisibilityException(e, sys)

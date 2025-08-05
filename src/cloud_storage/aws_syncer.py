@@ -14,8 +14,8 @@ class S3Sync:
         Version     :   1.2
         Revisions   :   moved setup to cloud
         """
-
-        command = f"aws s3 sync {folder} s3://{aws_buket_name} "
+        aws_cli_path = r'"C:\Program Files\Amazon\AWSCLIV2\aws.exe"'
+        command = f"{aws_cli_path} s3 sync {folder} s3://{aws_buket_name} "
         os.system(command)
 
     def sync_folder_from_s3(self,folder,aws_bucket_name):
@@ -29,6 +29,6 @@ class S3Sync:
         Version     :   1.2
         Revisions   :   moved setup to cloud
         """
-
-        command = f"aws s3 sync s3://{aws_bucket_name} {folder} "
+        aws_cli_path = r'"C:\Program Files\Amazon\AWSCLIV2\aws.exe"'
+        command = f"{aws_cli_path} s3 sync s3://{aws_bucket_name} {folder} "
         os.system(command)

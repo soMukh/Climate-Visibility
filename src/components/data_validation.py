@@ -11,9 +11,7 @@ from src.logger import logging
 from src.utils.main_utils import MainUtils
 from dataclasses import dataclass
 
-SAMPLE_FILE_NAME =  "visibility_08012020_120000.csv",
-LENGTH_OF_DATE_STAMP_IN_FILE =  8
-LENGTH_OF_TIME_STAMP_IN_FILE =  6
+SAMPLE_FILE_NAME =  "climate-visibility.csv"
 NUMBER_OF_COLUMNS  = 11
 
 @dataclass
@@ -48,15 +46,9 @@ class DataValidation:
         try:
 
             file_name = os.path.basename(file_path)
-            regex = "['visibility']+['\_'']+[\d_]+[\d]+\.csv"
-            if (re.match(regex, file_name)):
-                splitAtDot = re.split('.csv', file_name)
-                splitAtDot = (re.split('_', splitAtDot[0]))
-                filename_validation_status =  len(splitAtDot[1]) == LENGTH_OF_DATE_STAMP_IN_FILE  and  len(splitAtDot[2]) == LENGTH_OF_TIME_STAMP_IN_FILE
-            else:
-                filename_validation_status = False
-
-
+            regex = r"^[a-zA-Z\-]+\.csv$"
+            filename_validation_status = bool(re.match(regex, file_name))
+            
             return filename_validation_status
         
         except Exception as e:
